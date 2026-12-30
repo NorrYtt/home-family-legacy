@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Home Family Legacy | Wendy Weilbacher, Esq.</title>
+  <style>
+    :root { --navy:#0f2342; --navy-soft:#1b365d; --gold:#c5a059; --pink:#ead7d7; --cream:#f7f3ec; --surface:#fffdfa; --ink:#16202c; --muted:#556273; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--cream); color:var(--ink); font-family:Georgia,"Times New Roman",serif; line-height:1.6; }
+    header { background:var(--navy); color:#fff; border-bottom:3px solid var(--gold); padding:1.25rem 1.5rem; }
+    .wrap { max-width:1060px; margin:0 auto; }
+    .header-row { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1.25rem; }
+    .brand-title { font-size:1.25rem; letter-spacing:0.08em; text-transform:uppercase; font-weight:700; }
+    .brand-sub { font-size:0.88rem; color:var(--pink); }
+    .pillars { display:grid; grid-template-columns:repeat(3,minmax(134px,1fr)); gap:0.65rem; }
+    .pillar-tab { display:flex; align-items:center; justify-content:center; gap:0.6rem; padding:0.72rem 1rem; background:var(--navy-soft); color:#fff; border:1px solid rgba(197,160,89,.55); border-radius:6px; cursor:pointer; font:inherit; }
+    .tab-icon-wrap { width:30px; height:30px; border-radius:7px; background:var(--navy); border:1px solid rgba(197,160,89,.85); display:grid; place-items:center; }
+    .tab-icon { width:19px; height:19px; object-fit:contain; filter:invert(1) brightness(1.15); }
+    .pillar-tab:hover, .pillar-tab[aria-selected="true"] { background:var(--gold); color:var(--navy); border-color:var(--gold); font-weight:700; }
+    main { padding:2.25rem 1.5rem; }
+    .card { background:var(--surface); border:1px solid rgba(15,35,66,.12); border-radius:8px; box-shadow:0 10px 28px rgba(15,35,66,.06); }
+    .hero { background:linear-gradient(135deg,var(--surface) 0%,var(--pink) 185%); border-left:5px solid var(--navy); padding:2.35rem 2rem; text-align:center; }
+    .hero-icon { width:120px; height:120px; margin:0 auto 1.1rem; border-radius:50%; background:var(--navy); border:3px solid var(--gold); display:grid; place-items:center; }
+    .hero-icon img { width:66px; height:66px; object-fit:contain; filter:invert(1) brightness(1.15); }
+    h1 { margin:0 0 0.7rem; color:var(--navy); font-size:clamp(2.5rem, 6vw, 4rem); line-height:1.05; letter-spacing:0.03em; text-align:center; }
+    .eyebrow { display:inline-block; background:var(--pink); color:var(--navy); border:1px solid rgba(197,160,89,.65); padding:0.22rem 0.78rem; border-radius:999px; font-size:0.78rem; text-transform:uppercase; margin-bottom:0.85rem; }
+    .subtitle { margin:0 auto 0.9rem; color:var(--navy-soft); font-size:1.15rem; font-weight:700; max-width:58ch; }
+    h2 { margin:0 0 0.6rem; color:var(--navy); line-height:1.2; }
+    .lead { margin:0 auto 1.35rem; color:var(--muted); max-width:68ch; }
+    .actions { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:0.85rem; }
+    .btn-primary { background:var(--navy); color:#fff; border:1px solid var(--gold); padding:0.75rem 1.2rem; border-radius:6px; font:inherit; cursor:pointer; }
+    .about { display:grid; grid-template-columns:250px 1fr; gap:1.75rem; padding:1.75rem; align-items:start; border-top:3px solid var(--gold); margin-top:1.75rem; }
+    .portrait { display:block; width:100%; aspect-ratio:4/5; object-fit:cover; object-position:top center; border-radius:5px; border:3px solid var(--pink); }
+    @media (max-width:720px) { .about { grid-template-columns:1fr; } }
+    footer { border-top:1px solid rgba(15,35,66,.14); padding:1.5rem; color:var(--muted); font-size:0.84rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap header-row">
+      <div>
+        <div class="brand-title">Home Family Legacy</div>
+        <div class="brand-sub">Wendy Weilbacher, Esq. &middot; California Attorney &amp; Real Estate Broker</div>
+      </div>
+      <nav class="pillars" role="tablist">
+        <button class="pillar-tab" role="tab" aria-selected="true" data-key="home" type="button">
+          <span class="tab-icon-wrap"><img class="tab-icon" src="house.svg" alt="" /></span>Home
+        </button>
+        <button class="pillar-tab" role="tab" aria-selected="false" data-key="family" type="button">
+          <span class="tab-icon-wrap"><img class="tab-icon" src="user-round-group.svg" alt="" /></span>Family
+        </button>
+        <button class="pillar-tab" role="tab" aria-selected="false" data-key="legacy" type="button">
+          <span class="tab-icon-wrap"><img class="tab-icon" src="scroll.svg" alt="" /></span>Legacy
+        </button>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="wrap">
+      <section class="card hero">
+        <div class="hero-icon"><img id="hero-icon-img" src="house.svg" alt="" /></div>
+        <h1 id="pillar-title">Home</h1>
+        <div class="eyebrow" id="pillar-eyebrow">Real Estate Brokerage - CA &amp; WA</div>
+        <p class="subtitle" id="pillar-subtitle">Residential &amp; Luxury Real Estate Advisory</p>
+        <p class="lead" id="pillar-body">Decade-plus track record across King &amp; Snohomish Counties (200+ properties sold, $135M+) and California brokerage, up to 30 transactions a year.</p>
+        <div class="actions">
+          <button class="btn-primary" id="reveal-phone" type="button">Reveal Direct Cell to Call</button>
+          <span id="phone-out"></span>
+        </div>
+      </section>
+      <section class="card about">
+        <img class="portrait" id="about-photo" src="wendy-house-interior.jpg" alt="Wendy Weilbacher in a residential interior" />
+        <div>
+          <div class="eyebrow" id="about-eyebrow">Real Estate &amp; Architecture</div>
+          <h2 id="about-heading">Wendy Weilbacher - Managing Broker</h2>
+          <p id="about-bio-1">CA attorney and WA Managing Broker with roots in architecture (UC Davis B.S. Environmental Design, B.A. English) and top 1% law school honors (2013).</p>
+          <ul id="about-creds">
+            <li>200+ WA homes sold ($135M+); Windermere Premier Luxury Director (2020)</li>
+            <li>LEED &amp; Built Green, Master Builders Association member</li>
+          </ul>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap">Attorney Advertising (California). Informational overview only; not legal advice.</div>
+  </footer>
+  <script>
+    const DATA = {
+      home: { icon:"house.svg", photo:"wendy-house-interior.jpg", eyebrow:"Real Estate Brokerage - CA & WA", title:"Home", subtitle:"Residential & Luxury Real Estate Advisory", body:"Decade-plus track record across King & Snohomish Counties (200+ properties sold, $135M+) and California brokerage, up to 30 transactions a year.", aEyebrow:"Real Estate & Architecture", aHeading:"Wendy Weilbacher - Managing Broker", bio:"CA attorney and WA Managing Broker with roots in architecture (UC Davis B.S. Environmental Design, B.A. English) and top 1% law school honors (2013).", creds:["200+ WA homes sold ($135M+); Windermere Premier Luxury Director (2020)","LEED & Built Green, Master Builders Association member"] },
+      family: { icon:"user-round-group.svg", photo:"wendy-navy-blue-medium.jpg", eyebrow:"Assisted Reproduction Law - CA", title:"Family", subtitle:"Surrogacy & Intended Parent Counsel", body:"California representation for intended parents and gestational carriers, drawing on four years of dedicated practice and remote contract reviews.", aEyebrow:"California Legal Practice", aHeading:"Wendy Weilbacher, Esq.", bio:"Mom of two offering California surrogacy counsel and remote contract reviews for national and international clients.", creds:["Top 1% law school graduate (2013)","Solo California practice direct access"] },
+      legacy: { icon:"scroll.svg", photo:"wendy-stairs.jpg", eyebrow:"Estate Planning Foundations - CA", title:"Legacy", subtitle:"Wills, Trusts & Advance Directives", body:"Foundational California estate planning - trusts, wills, powers of attorney, and advance directives.", aEyebrow:"Estate & Property Foundations", aHeading:"Wendy Weilbacher, Esq.", bio:"Grounded in Real Property and Community Property coursework and personal family trust planning.", creds:["California Attorney (Class of 2013)","Core trusts, wills, POA & advance directives"] }
+    };
+    const tabs = [...document.querySelectorAll(".pillar-tab")];
+    function show(key) {
+      const d = DATA[key] || DATA.home;
+      document.getElementById("hero-icon-img").src = d.icon;
+      document.getElementById("pillar-eyebrow").textContent = d.eyebrow;
+      document.getElementById("pillar-title").textContent = d.title;
+      document.getElementById("pillar-subtitle").textContent = d.subtitle;
+      document.getElementById("pillar-body").textContent = d.body;
+      document.getElementById("about-photo").src = d.photo;
+      document.getElementById("about-eyebrow").textContent = d.aEyebrow;
+      document.getElementById("about-heading").textContent = d.aHeading;
+      document.getElementById("about-bio-1").textContent = d.bio;
+      document.getElementById("about-creds").innerHTML = d.creds.map(x => `<li>${x}</li>`).join("");
+      tabs.forEach(t => t.setAttribute("aria-selected", String(t.dataset.key === key)));
+    }
+    tabs.forEach(t => {
+      t.addEventListener("click", () => show(t.dataset.key));
+      t.addEventListener("mouseenter", () => show(t.dataset.key));
+    });
+    document.getElementById("reveal-phone").addEventListener("click", () => {
+      document.getElementById("phone-out").innerHTML = '<a href="tel:+15550192834">(555) 019-2834</a>';
+    });
+  </script>
+</body>
+</html>
